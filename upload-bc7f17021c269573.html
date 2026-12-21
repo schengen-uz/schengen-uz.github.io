@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>chat test</title></head><body>
+<pre id="o">start</pre>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxaqSsLc1eDkwl5TJ1q5g3LIUtmAwtHi_3YOV0oNdrI0-0NjSNRs5odVtTcqSHiUvBbVA/exec";
+const o=document.getElementById('o');const log=s=>{o.textContent+="\n"+s};
+async function run(label,body,withSignal){
+ const t0=Date.now();
+ try{const opt={method:'POST',body:new URLSearchParams(body)};if(withSignal){opt.signal=new AbortController().signal}
+  const r=await fetch(API,opt);log(label+' status '+r.status+' '+(Date.now()-t0)+'ms');
+  const tx=await r.text();log(label+' body '+tx.slice(0,300));
+ }catch(e){log(label+' ERROR '+e.name+': '+e.message+' '+(Date.now()-t0)+'ms')}
+}
+async function g(label){const t0=Date.now();try{const r=await fetch(API);log(label+' status '+r.status+' '+(Date.now()-t0)+'ms');log(label+' body '+(await r.text()).slice(0,200))}catch(e){log(label+' ERROR '+e.name+': '+e.message)}}
+(async()=>{
+ await g('C get');
+ await run('D honeypot post',{name:'x',contact:'x',website:'bot'},false);
+ await run('A chat+signal',{action:'chat',q:'Можно ли ехать с ребенком 5 лет без папы?',sid:'diag1',hist:'[]'},true);
+ await run('B chat nosignal',{action:'chat',q:'Bolam bilan borsa bo‘ladimi?',sid:'diag1',hist:'[]'},false);
+ log('done');
+})();
+</script></body></html>

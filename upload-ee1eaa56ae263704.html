@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>probe</title>
+<form method=post action="https://script.google.com/macros/s/AKfycbxaqSsLc1eDkwl5TJ1q5g3LIUtmAwtHi_3YOV0oNdrI0-0NjSNRs5odVtTcqSHiUvBbVA/exec">
+<input name=action value=formcheck><input name=c value=schengen><button id=go>formcheck</button></form>
+<pre id=o></pre>
+<script>
+const A=document.forms[0].action;
+async function t(p){try{const r=await fetch(A,{method:'POST',body:new URLSearchParams(p)});return r.status+' '+(await r.text()).slice(0,300)}catch(e){return e.name+': '+e.message}}
+(async()=>{const o=document.getElementById('o');
+for(const p of [{action:'formcheck',c:'schengen'},{action:'formcheck'},{c:'schengen'},{action:'fc',c:'schengen'},{action:'chat',text:'x',u:'probe',h:'[]'}]){o.textContent+=JSON.stringify(p)+' => '+await t(p)+'\n'}})();
+</script>

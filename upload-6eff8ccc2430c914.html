@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>chat test</title></head><body>
+<pre id="o">start</pre>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxaqSsLc1eDkwl5TJ1q5g3LIUtmAwtHi_3YOV0oNdrI0-0NjSNRs5odVtTcqSHiUvBbVA/exec";
+const o=document.getElementById('o');const log=s=>{o.textContent+="\n"+s};
+async function run(label,body,withSignal){
+ const t0=Date.now();
+ try{const opt={method:'POST',body:new URLSearchParams(body)};if(withSignal){opt.signal=new AbortController().signal}
+  const r=await fetch(API,opt);log(label+' status '+r.status+' '+(Date.now()-t0)+'ms');
+  const tx=await r.text();log(label+' body '+tx.slice(0,300));
+ }catch(e){log(label+' ERROR '+e.name+': '+e.message+' '+(Date.now()-t0)+'ms')}
+}
+async function g(label){const t0=Date.now();try{const r=await fetch(API);log(label+' status '+r.status+' '+(Date.now()-t0)+'ms');log(label+' body '+(await r.text()).slice(0,200))}catch(e){log(label+' ERROR '+e.name+': '+e.message)}}
+(async()=>{
+ await run('E action only',{action:'chat'},false);
+ await run('F q only',{q:'hello'},false);
+ await run('G chat latin',{action:'chat',q:'hello visa',sid:'diag2'},false);
+ await run('H action=chat2',{action:'chat2',q:'hello'},false);
+ log('done');
+})();
+</script></body></html>

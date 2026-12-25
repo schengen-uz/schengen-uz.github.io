@@ -1,0 +1,1 @@
+var o=".px-res{padding:26px 22px;display:grid;gap:12px;text-align:center}\n";if(t.split(o).length!==2)throw new Error("px6");return t.replace(o,function(){return o+".px-res[hidden]{display:none}\n"});

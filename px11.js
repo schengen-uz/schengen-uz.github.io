@@ -1,0 +1,1 @@
+var i=t.indexOf("<!-- MyChatBot voice call button");if(i<0)return t;var j=t.indexOf("MyChatBotCalls.mount",i);if(j<0||j-i>400)return t;var k=t.indexOf("</script>",j);if(k<0)return t;return t.slice(0,i)+t.slice(k+9);
